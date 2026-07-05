@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>灵枢量化 | NexusQuant</title>
+  <!-- 替换为你的样式文件 -->
+  <link rel="stylesheet" href="your-styles.css">
+</head>
+<body>
+
+  <!-- ══════════ 1. 顶部导航 ══════════ -->
+  <header class="header">
+    <div class="nav-bar">
+      <div class="logo">
+        <span class="logo-mark">NQ</span>
+        <span class="logo-text">
+          <span class="logo-title">灵枢量化</span>
+          <span class="logo-subtitle">NexusQuant</span>
+        </span>
+      </div>
+      <nav class="nav-menu">
+        <span class="last-update" id="last-update">同步中...</span>
+        <div class="health-indicator" id="health-indicator" title="系统健康状态">
+          <div class="health-light" id="health-light"></div>
+          <span class="health-text" id="health-text">检测中</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══════════ 2. 行情滚动条 ══════════ -->
+  <div class="ticker-wrapper">
+    <div class="ticker-content" id="ticker"></div>
+  </div>
+
+  <main class="main-content">
+
+    <!-- ══════════ 3. 资产曲线 ══════════ -->
+    <section class="chart-section">
+      <div class="chart-header">
+        <h3 class="chart-title">资产曲线</h3>
+      </div>
+      <div class="chart-container">
+        <canvas id="equityChart"></canvas>
+      </div>
+    </section>
+
+    <!-- ══════════ 4. 账户总览 ══════════ -->
+    <section class="account-section">
+      <div class="account-header">
+        <h3 class="chart-title">账户总览</h3>
+      </div>
+
+      <div class="account-balance-card">
+        <div class="balance-info">
+          <div class="balance-amount">
+            <span class="currency-label">$</span>
+            <span class="value-amount" id="account-value">-</span>
+          </div>
+          <div class="balance-change">
+            <span class="balance-pnl" id="balance-pnl">+0.00</span>
+            <span class="balance-percent" id="balance-percent">(+0.00%)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="risk-metrics">
+        <div class="risk-metrics-header">
+          <span class="metrics-title">风险指标</span>
+        </div>
+        <div class="metrics-list">
+          <div class="metric-item">
+            <span class="metric-label">保证金比率</span>
+            <span class="metric-value" id="margin-ratio">-</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">可用余额</span>
+            <span class="metric-value" id="available-balance">-</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">未实现盈亏</span>
+            <span class="metric-value" id="unrealised-pnl">-</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="risk-status safe">
+        <div class="status-icon">✓</div>
+        <div class="status-info">
+          <div class="status-label">风险状态：安全</div>
+          <div class="status-desc" id="risk-status-desc">保证金比率低于50%为安全，超过80%需警惕</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 5. 交易统计 ══════════ -->
+    <section class="trading-stats-section">
+      <div class="stats-header">
+        <h3 class="chart-title">交易统计</h3>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">胜率</div>
+          <div class="stat-value" id="stat-win-rate">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">夏普比率</div>
+          <div class="stat-value" id="stat-sharpe">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">交易次数</div>
+          <div class="stat-value" id="stat-total-trades">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">最大回撤</div>
+          <div class="stat-value" id="stat-max-drawdown">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">单笔平均盈亏</div>
+          <div class="stat-value" id="stat-avg-pnl">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">单笔最大亏损</div>
+          <div class="stat-value" id="stat-max-loss">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">平均杠杆</div>
+          <div class="stat-value" id="stat-avg-leverage">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">总手续费</div>
+          <div class="stat-value" id="stat-total-fee">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">累计盈利</div>
+          <div class="stat-value positive" id="stat-total-profit">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">累计亏损</div>
+          <div class="stat-value negative" id="stat-total-loss">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">平均持仓时长</div>
+          <div class="stat-value" id="stat-avg-duration">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">利润因子</div>
+          <div class="stat-value" id="stat-profit-factor">-</div>
+        </div>
+        <div class="stat-card stat-card-triple">
+          <div class="stat-label">方向分布</div>
+          <div class="stat-value stat-distribution" id="stat-direction-dist">
+            <span>做多 <span id="stat-long-percent">0.0%</span></span>
+            <span>做空 <span id="stat-short-percent">0.0%</span></span>
+            <span>空仓 <span id="stat-neutral-percent">0.0%</span></span>
+          </div>
+        </div>
+        <div class="stat-card stat-card-triple">
+          <div class="stat-label">交易对偏好 (TOP 5) <span id="stat-hhi-label">· HHI 0.20 · 中等</span></div>
+          <div class="stat-value stat-pairs" id="stat-top-pairs">-</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 6. AI 决策 ══════════ -->
+    <section class="chart-section">
+      <div class="chart-header">
+        <h3 class="decision-title">最新 AI 决策</h3>
+        <div class="decision-nav">
+          <button class="decision-nav-btn" id="prevDecisionBtn" title="上一条" disabled>‹</button>
+          <div class="decision-meta" id="decision-meta">
+            <span class="decision-time">加载中...</span>
+          </div>
+          <button class="decision-nav-btn" id="nextDecisionBtn" title="下一条" disabled>›</button>
+        </div>
+      </div>
+      <div class="decision-container">
+        <div class="decision-content" id="decision-content">
+          <p class="loading">加载 AI 决策中...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 7. 持仓 / 止盈止损 ══════════ -->
+    <section class="positions-section">
+      <div class="tab-navigation">
+        <button class="tab-button active" data-tab="positions">当前持仓</button>
+        <button class="tab-button" data-tab="price-orders">止盈止损</button>
+      </div>
+
+      <div class="tab-content active" id="tab-positions">
+        <div class="positions-container">
+          <table class="positions-table">
+            <thead>
+              <tr>
+                <th>币种</th><th>方向</th><th>开仓倍数</th><th>开仓价格</th>
+                <th>开仓价值</th><th>当前价格</th><th>未实现盈亏</th><th>收益率</th>
+              </tr>
+            </thead>
+            <tbody id="positions-body">
+              <tr><td colspan="8" class="loading">加载中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-price-orders">
+        <div class="positions-container">
+          <table class="positions-table">
+            <thead>
+              <tr>
+                <th>币种</th><th>方向</th><th>止损价格</th><th>当前价格</th>
+                <th>止盈价格</th><th>数量</th><th>状态</th><th>创建时间</th>
+              </tr>
+            </thead>
+            <tbody id="price-orders-body">
+              <tr><td colspan="8" class="loading">加载中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 8. 系统日志 ══════════ -->
+    <section class="logs-section">
+      <div class="logs-header">
+        <h2 class="section-header">系统日志</h2>
+        <div class="logs-controls">
+          <label class="logs-filter">
+            <input type="checkbox" id="logs-auto-scroll" checked>
+            <span>自动滚动</span>
+          </label>
+          <button class="logs-clear-btn" id="logs-pause-btn" type="button">暂停</button>
+        </div>
+      </div>
+      <div class="terminal-container" id="terminal-container">
+        <div class="terminal-output" id="terminal-output">
+          <div class="terminal-line terminal-line-dim">正在连接日志流...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 9. 交易历史 ══════════ -->
+    <section class="trades-section">
+      <h2 class="section-header">交易历史 <span id="tradesCount"></span></h2>
+      <div class="trades-container">
+        <table class="trades-table">
+          <thead>
+            <tr>
+              <th>平仓时间</th><th>币种</th><th>方向</th><th>杠杆</th>
+              <th>开仓价格</th><th>平仓价格</th><th>数量</th><th>持仓时间</th>
+              <th>手续费</th><th>净盈亏</th><th>平仓原因</th>
+            </tr>
+          </thead>
+          <tbody id="trades-body">
+            <tr><td colspan="11" class="loading">加载中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 保留以下脚本即可直接对接后端数据 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
+  <script src="price-formatter.js"></script>
+  <script src="monitor-script.js"></script>
+</body>
+</html>

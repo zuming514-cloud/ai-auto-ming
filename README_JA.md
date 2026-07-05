@@ -1,0 +1,1175 @@
+# NexusQuant | 灵枢量化（リンスウリョウカ）
+
+> 📖 **完全なドキュメント** | これは完全な日本語ドキュメントです。クイックスタートについては、[メインREADME](./README.md)をご覧ください。
+>
+> **Cryptocurrency Trading Monitor - AI-Driven Multi-Strategy, Multi-Timeframe System**
+>
+> **AI駆動のマルチ戦略・マルチタイムフレーム暗号通貨取引監視システム**
+
+<div align="center">
+
+[![VoltAgent](https://img.shields.io/badge/Framework-VoltAgent-purple.svg)](https://voltagent.dev)
+[![OpenAI Compatible](https://img.shields.io/badge/AI-OpenAI_Compatible-orange.svg)](https://openrouter.ai)
+[![Gate.io](https://img.shields.io/badge/Exchange-Gate.io-00D4AA.svg)](https://www.gatesite.org/signup/VQBEAwgL?ref_type=103)
+[![Binance](https://img.shields.io/badge/Exchange-Binance-F0B90B.svg)](https://www.maxweb.red/referral/earn-together/refer2earn-usdc/claim?hl=zh-CN&ref=GRO_28502_NCRQJ&utm_source=default)
+[![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Node.js](https://img.shields.io/badge/Runtime-Node.js%2020+-339933.svg?logo=node.js&logoColor=white)](https://nodejs.org)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](./LICENSE)
+
+| [English](./README_EN.md) | [简体中文](./README_ZH.md) | [日本語](./README_JA.md) |
+|:---:|:---:|:---:|
+
+</div>
+
+## システム概要
+
+**NexusQuant（灵枢量化 / リンスウリョウカ）** は、大規模言語モデルと機関レベルの取引実践を深く統合することで量的取引を根本的に再定義する、次世代 AI 駆動の暗号通貨自動取引システムです。ハードコードされた戦略を持つ従来のアルゴリズムシステムとは異なり、本システムはAIの推論能力を活用してリアルタイムの市場分析と適応的な意思決定を行う**真の知的自律性**を実現します。
+
+### 🎯 コア哲学
+
+**AI ファーストアプローチ**：システムは AI を単なる信号生成器としてではなく、市場分析、戦略選択、ポジション管理、リスク管理に対する完全な意思決定権を持つ自律的な取引エージェントとして扱います。
+
+**適応型インテリジェンス**：市場の変化で機能しなくなる固定ルールの代わりに、システムは次の方法で継続的に適応します：
+
+- **市場状態認識エンジン** - 8つの異なる市場状態（トレンド/レンジ/反転）を自動識別
+- **動的戦略ルーター** - 現在の市場状況に基づいて最適な戦略（トレンドフォロー、平均回帰、ブレイクアウト）を選択
+- **インテリジェント機会スコアリング** - マルチファクター分析ですべての取引機会を定量化およびランク付け
+
+**プロフェッショナルなリスク管理**：機関レベルのリスク管理を実装：
+
+- **科学的ストップロスシステム** - ATRベースの適応型ストップ、サポート/レジスタンス認識機能付き
+- **R-Multiple 部分利益確定** - プロフェッショナルなリスク・リワード比に基づく利益確定システム
+- **サーバーサイド保護** - 取引所がホストする条件付注文がローカル障害から保護
+- **トランザクション整合性** - データベーストランザクションロールバックメカニズムがデータ整合性を保証
+
+![ai-auto-trading](./public/image.png)
+
+## 🚀 コア競争力
+
+### 1. **状態適応型ポジションオープンシステム** 🎯
+
+固定エントリーシグナルを使用する従来のシステムとは異なり、**市場状態認識エンジン**は8つの異なる市場状態を自動的に識別し、最適な戦略にルーティングします：
+
+| 市場状態 | 戦略 | 勝利条件 | 優先度 |
+|---------|------|---------|--------|
+| `uptrend_oversold` | 平均回帰 | 上昇トレンド中のプルバック | ⭐⭐⭐⭐⭐ |
+| `downtrend_overbought` | 平均回帰 | 下降トレンド中のラリー | ⭐⭐⭐⭐⭐ |
+| `uptrend_continuation` | トレンドフォロー | モメンタム継続 | ⭐⭐⭐⭐ |
+| `downtrend_continuation` | トレンドフォロー | 下降トレンド持続 | ⭐⭐⭐⭐ |
+| `ranging_oversold` | 平均回帰 | レンジ相場の売られ過ぎバウンス | ⭐⭐⭐ |
+| `ranging_overbought` | 平均回帰 | レンジ相場の買われ過ぎフェード | ⭐⭐⭐ |
+| `ranging_neutral` | 待機 | 明確なエッジなし | ⭐ |
+| `no_clear_signal` | 待機 | シグナル矛盾 | ⭐ |
+
+**主な利点**：
+
+- ✅ **偽ブレイクアウトを回避** - レンジ相場での偽のブレイクアウトを回避
+- ✅ **トレンド反転を捕捉** - 買われ過ぎ/売られ過ぎ検出で反転を捕捉
+- ✅ **ボラティリティレジームに自動適応** - 自動的に適応
+- ✅ **定量化可能な機会スコアリング** - すべてのシンボルに対して
+
+**技術実装**：
+
+```typescript
+// 市場状態アナライザーは複数の時間枠を組み合わせ
+const stateAnalysis = {
+  trendStrength: calculateEMATrend(timeframes['1h']),      // EMA20/EMA50の関係
+  overboughtOversold: calculateRSI(timeframes['15m']),     // RSI7/RSI14レベル
+  volatilityRegime: calculateATR(timeframes['1h']),        // ATRベースのアクティビティ
+  priceDeviation: calculatePriceDeviation(timeframes),     // 主要レベルからの距離
+  multiTimeframeAlignment: checkTimeframeConsistency()     // クロスタイムフレーム検証
+};
+```
+
+### 2. **科学的ストップロスシステム** 🛡️
+
+ほとんどのシステムは固定パーセンテージのストップを使用します。私たちは**機関レベルの適応型ストップ**を実装：
+
+**ATRベースの動的計算**：
+
+- 各戦略に最適な ATR 乗数（超短期：1.5x、スイング：2.5x、保守的：3.0x）
+- よりスマートな配置のためサポート/レジスタンスレベルを考慮
+- 高/低ボラティリティレジームに自動調整
+
+**サーバーサイド実行**：
+
+- ストップ注文は取引所サーバーに配置（Gate.io Price Triggered Orders、Binance STOP_MARKET）
+- ローカルプログラムがクラッシュしても保護は持続
+- ストップヒット時にゼロ実行遅延
+
+**エントリー前検証**：
+
+```typescript
+// ストップロススペースが不十分な取引を自動的に拒否
+const validation = checkOpenPosition({
+  symbol: 'BTC',
+  side: 'long',
+  entryPrice: 50000
+});
+
+if (!validation.canOpen) {
+  // 取引拒否：「ストップロススペースは1.2%のみ、最低要件は2.0%」
+}
+```
+
+**インテリジェントトレーリング**：
+
+- 有利な方向にのみストップを移動（ロング：上方のみ、ショート：下方のみ）
+- 「保護を下げる」ミスを防止
+- エントリー ATR ではなく現在の ATR に基づいて再計算
+
+### 3. **R-Multiple 部分利益確定システム** 💰
+
+プロのトレーダーは**リスク倍数（R）**で考えます。私たちのシステムはこのアプローチを自動化：
+
+**仕組み**：
+
+```typescript
+// R = (現在価格 - エントリー価格) / (エントリー価格 - ストップロス)
+// 例：エントリー $50k、ストップ $48k、現在 $54k
+// R = (54000 - 50000) / (50000 - 48000) = 2R（初期リスクの2倍）
+
+戦略設定：
+{
+  "balanced": {
+    "stage1": { "rMultiple": 2, "closePercent": 30 },  // 2Rで30%をロック
+    "stage2": { "rMultiple": 3, "closePercent": 50 },  // 3Rでさらに50%をロック
+    "stage3": { "rMultiple": 5, "closePercent": 100 }, // 5Rで残りを退出
+    "extremeProfit": 10                                 // 10Rセーフティネット
+  }
+}
+```
+
+**固定ターゲットに対する利点**：
+
+- ✅ **リスク調整済み** - 低ボラティリティの2R = 高ボラティリティの1R（同じリスク）
+- ✅ **戦略固有** - アグレッシブ戦略はより高いR倍数を目標
+- ✅ **自動実行** - AI が毎サイクルチェック、手動介入不要
+- ✅ **動的ストップ移動** - 各部分利益確定後、ストップは損益分岐点以上に移動
+
+### 4. **トランザクション整合性保護** 🔒
+
+多くの取引システムは、取引所とデータベース間の**データ不整合**に悩まされています。私たちは次の方法で解決：
+
+**データベーストランザクションロールバック**：
+
+```typescript
+await db.transaction(async (tx) => {
+  // ステップ1：ポジションを削除（誤検知を避けるため最初に実行必須）
+  await tx.delete(positions).where(eq(positions.symbol, symbol));
+  
+  // ステップ2：条件付注文を更新
+  await tx.update(priceOrders).set({ status: 'triggered' });
+  
+  // ステップ3：クローズイベントを記録
+  await tx.insert(positionCloseEvents).values({...});
+  
+  // いずれかのステップが失敗すると、すべてのステップがロールバック
+});
+```
+
+**不整合状態の記録**：
+
+- すべての操作失敗が `inconsistent_states` テーブルに記録
+- ヘルスモニタリングシステムが未解決の状態を検出
+- Web ダッシュボードにリアルタイムヘルス状態を表示（🟢 正常 / 🟡 警告 / 🔴 重大）
+
+**冪等性保護**：
+
+```typescript
+// 重複取引記録を防止
+await db.insert(trades).values({...})
+  .onConflictDoNothing({ target: [trades.orderId] });
+```
+
+### 5. **インテリジェント機会スコアリング** 📊
+
+すべての潜在的取引は、以下に基づく**定量的スコア**を受け取ります：
+
+| 要素 | 重み | 例の指標 |
+|------|------|---------|
+| シグナル強度 | 40% | トレンド整合性、モメンタム、パターンの明確性 |
+| リスク・リワード | 25% | ストップまでの距離 vs ターゲット、R倍数ポテンシャル |
+| 市場条件 | 20% | 流動性、ボラティリティレジーム、時間帯 |
+| ポジション相関 | 15% | 既存エクスポージャー、シンボル相関 |
+
+**最小スコアフィルタリング**：
+
+```bash
+# しきい値以上のスコアの取引のみを開く
+MIN_OPPORTUNITY_SCORE=60  # 戦略ごとに設定可能
+
+# スコア内訳の例：
+BTC ロング：78/100
+├─ シグナル：32/40（強い上昇トレンド、RSI 売られ過ぎ）
+├─ リスク・リワード：20/25（3.5Rポテンシャル vs 1Rリスク）
+├─ 市場：16/20（高流動性、通常ボラティリティ）
+└─ 相関：10/15（競合ポジションなし）
+```
+
+### 6. **システムヘルスモニタリング** 🏥
+
+3つの状態を持つリアルタイムヘルスダッシュボード：
+
+- 🟢 **グリーン（正常）**：すべてのシステムが稼働中
+- 🟡 **イエロー（警告）**：重大でない問題を検出（孤立注文は自動修正）
+- 🔴 **レッド（重大）**：注意が必要な深刻な問題（取引所/DB不整合）
+
+**自動化されたヘルスチェック**：
+
+- 孤立条件付注文の検出とクリーンアップ
+- 取引所 ↔ データベースポジション整合性検証
+- API 接続監視
+- トランザクション整合性検証
+
+**プロアクティブアラート**：
+
+- 重大な問題のメール通知（オプション）
+- リアルタイム Web ダッシュボードが30秒ごとに更新
+- ホバーで詳細な問題内訳を表示
+
+## 目次
+
+## 目次
+
+- [システム概要](#システム概要)
+- [システムアーキテクチャ](#システムアーキテクチャ)
+- [コア機能](#コア機能)
+- [クイックスタート](#クイックスタート)
+- [プロジェクト構造](#プロジェクト構造)
+- [設定説明](#設定説明)
+- [コマンドリファレンス](#コマンドリファレンス)
+- [本番デプロイ](#本番デプロイ)
+- [トラブルシューティング](#トラブルシューティング)
+- [API ドキュメント](#api-ドキュメント)
+- [貢献](#貢献)
+- [オープンソースライセンス](#オープンソースライセンス)
+
+## システムアーキテクチャ
+
+```bash
+┌─────────────────────────────────────────────────────────┐
+│                   Trading Agent (AI)                    │
+│              (DeepSeek V3.2 / Gork4 / Claude)           │
+└─────────────────┬───────────────────────────────────────┘
+                  │
+                  ├─── Market Data Analysis
+                  ├─── Position Management
+                  └─── Trade Execution Decisions
+                  
+┌─────────────────┴───────────────────────────────────────┐
+│                    VoltAgent Core                       │
+│              (Agent Orchestration & Tool Routing)       │
+└─────────┬───────────────────────────────────┬───────────┘
+          │                                   │
+┌─────────┴──────────┐            ┌───────────┴───────────┐
+│    Trading Tools   │            │   Gate.io API Client  │
+│                    │            │                       │
+│ - Market Data      │◄───────────┤ - Order Management    │
+│ - Account Info     │            │ - Position Query      │
+│ - Trade Execution  │            │ - Market Data Stream  │
+└─────────┬──────────┘            └───────────────────────┘
+          │
+┌─────────┴──────────┐
+│   LibSQL Database  │
+│                    │
+│ - Account History  │
+│ - Trade Signals    │
+│ - Agent Decisions  │
+└────────────────────┘
+```
+
+### 技術スタック
+
+| コンポーネント | 技術 | 用途 |
+|---------------|------|------|
+| フレームワーク | [VoltAgent](https://voltagent.dev) | AI Agent オーケストレーションと管理 |
+| AI プロバイダー | OpenAI 互換 API | OpenRouter、OpenAI、DeepSeek などの互換プロバイダーをサポート |
+| 取引所 | [Gate.io](https://www.gatesite.org/signup/VQBEAwgL?ref_type=103) / [Binance](https://www.maxweb.red/referral/earn-together/refer2earn-usdc/claim?hl=zh-CN&ref=GRO_28502_NCRQJ&utm_source=default) | 暗号通貨取引(テストネット & 本番ネット) |
+| データベース | LibSQL (SQLite) | ローカルデータ永続化 |
+| Web サーバー | Hono | 高性能 HTTP フレームワーク |
+| 開発言語 | TypeScript | 型安全な開発 |
+| ランタイム | Node.js 20+ | JavaScript 実行環境 |
+
+### コア設計思想
+
+- **データ駆動**: AI に生の市場データを提供し、前処理や主観的判断を加えない
+- **自律的意思決定**: AI は完全な分析と取引意思決定権限を持ち、ハードコードされた戦略制限なし
+- **多次元分析**: 複数の時間枠データ(5分、15分、1時間、4時間)を集約して包括的な市場ビューを提供
+- **透明性と追跡可能性**: すべての意思決定プロセスを完全に記録し、バックテスト分析と戦略最適化を容易にする
+- **継続学習**: システムは自動的に取引経験を蓄積し、意思決定モデルを継続的に最適化
+
+## コア機能
+
+### AI 駆動意思決定
+
+- **モデルサポート**: DeepSeek V3.2、Grok4、Claude 4.5、Gemini Pro 2.5
+- **データ入力**: リアルタイム価格、出来高、ローソク足パターン、テクニカル指標
+- **自律分析**: 事前設定された取引シグナルなし
+- **マルチタイムフレーム**: 複数の時間窓にわたるデータの集約
+- **リスク管理**: AI 制御のポジションサイズとレバレッジ管理
+
+### 完全な取引機能
+
+- **サポート資産**: BTC、ETH、SOL、BNB、XRP、DOGE、GT、TRUMP、ADA、WLFI
+- **契約タイプ**: USDT 決済パーペチュアル契約
+- **レバレッジ範囲**: 1倍から10倍(設定可能)
+- **注文タイプ**: 成行注文、損切り、利確
+- **ポジション方向**: ロングとショート
+- **インテリジェントトレーリングストップ**: 現在の価格と市場ボラティリティに基づいてストップロスレベルを動的に最適化し、有利な方向のみ移動を許可（ロングポジション：ストップロスは上方向のみ移動、ショートポジション：ストップロスは下方向のみ移動）
+- **リアルタイム実行**: Gate.io API によるサブ秒級注文
+
+### 📊 エンタープライズグレード監視
+
+**リアルタイム Web ダッシュボード**（`http://localhost:3100`）：
+
+- **アカウント概要**
+  - 現在の残高と純資産
+  - 日次/週次/全期間リターン
+  - シャープレシオと最大ドローダウン
+  - ピーク資産追跡
+  
+- **アクティブポジション**
+  - リアルタイム損益（未実現 + 実現）
+  - エントリー価格、現在価格、レバレッジ
+  - 保有時間と時間ベースの警告
+  - ストップロスとテイクプロフィットレベル
+  - ピーク損益と現在のドローダウン率
+
+- **取引履歴**
+  - 完全な注文ログとタイムスタンプ
+  - エントリー/エグジット詳細と損益
+  - 勝率と平均 R-Multiple
+  - 手数料内訳と純利益
+
+- **取引統計とパフォーマンス分析** 📈
+  - **勝率分析**：異なる市場環境における成功率を追跡
+  - **R-Multiple 分布**：リスク調整後リターンを可視化（各取引の R 倍数）
+  - **プロフィットファクター**：総利益 / 総損失比率
+  - **平均保有時間**：最適な保有期間を特定
+  - **戦略パフォーマンス比較**：5つの戦略の結果を比較
+  - **ドローダウン分析**：最大ドローダウン、ドローダウン期間、回復時間
+  - **時間軸別パフォーマンス**：時間/日次/週次利益分析
+  - **シンボルパフォーマンス**：最もパフォーマンスの高い暗号通貨を特定
+  - **月次/四半期レポート**：包括的なパフォーマンスサマリー
+  - **リスク指標**：シャープレシオ、ソルティノレシオ、カルマーレシオ
+  
+  *トレーダーにとっての重要性*：
+  - 現在の市場環境で最も効果的な戦略を特定
+  - 勝敗取引のパターンを発見し、意思決定を改善
+  - 単純な損益を超えた真のリスク調整後リターンを理解
+  - 過去のパフォーマンスに基づいてポジションサイズを最適化
+  - 戦略の劣化を早期に検出し、タイムリーに調整
+
+- **AI 意思決定の透明性**
+  - 各アクションの完全な推論過程
+  - 市場状態識別結果
+  - 戦略選択の根拠
+  - リスク評価の詳細
+
+- **システムヘルス状態** 🟢🟡🔴
+  - リアルタイムヘルスインジケーター
+  - 孤立注文の検出
+  - 取引所-データベース整合性チェック
+  - API 接続監視
+
+### リスク管理システム
+
+#### サイエンティフィック・ストップロス・システム ⭐ NEW
+
+- **インテリジェントストップロス計算**: ATR（真の値幅）に基づいてストップロスレベルを動的に計算
+- **戦略適応型**: 各戦略に独立したストップロスパラメータ（超短期 0.5-3%、スイング 1.0-6% など）
+- **サーバーサイド実行**: ストップロス注文は取引所サーバーで実行、ローカルプログラムに依存しない
+- **自動保護**: プログラムがクラッシュしてもストップロス注文は自動的にトリガー
+- **エントリーフィルタリング**: ストップロススペースが不十分な取引機会を自動的に拒否
+- **インテリジェントトレーリングストップ**: 現在の価格と市場ボラティリティに基づいてストップロスを再計算し、有利な方向のみ移動を許可
+  - ロングポジション：新しいストップロスは古いストップロスより高くなければならない（ストップが上昇、保護が強化）
+  - ショートポジション：新しいストップロスは古いストップロスより低くなければならない（ストップが下降、保護が強化）
+  - 保護を低下させる操作を拒否し、継続的なリスク管理の改善を保証
+
+**設定例**:
+
+```env
+ENABLE_SCIENTIFIC_STOP_LOSS=true      # サイエンティフィック・ストップロスを有効化
+ENABLE_TRAILING_STOP_LOSS=true        # トレーリングストップロスを有効化
+ENABLE_STOP_LOSS_FILTER=true          # エントリーフィルタリングを有効化
+```
+
+詳細ドキュメント: [サイエンティフィック・ストップロス クイックスタート](./docs/STOP_LOSS_QUICK_START.md)
+
+#### 従来のリスク管理
+
+- **自動損切り**: 設定可能なパーセンテージベースの損切り
+- **利確注文**: 自動的な利益実現
+- **ポジション制限**: 資産ごとの最大エクスポージャー
+- **レバレッジ制御**: 設定可能な最大レバレッジ
+- **取引スロットリング**: 取引間の最小間隔
+- **監査追跡**: すべてのアクションの完全なデータベースログ記録
+
+### 本番環境準備済みデプロイ
+
+- **テストネットサポート**: リスクフリーな戦略検証
+- **プロセス管理**: PM2 統合による信頼性の確保
+- **コンテナ化**: Docker サポートによる分離デプロイ
+- **自動回復**: 失敗時の自動再起動
+- **ログ記録**: 包括的なエラーと情報ログ
+- **ヘルスモニタリング**: 組み込みヘルスチェックエンドポイント
+
+## クイックスタート
+
+### 前提条件
+
+- Node.js >= 20.19.0
+- npm または pnpm パッケージマネージャー
+- Git バージョン管理ツール
+
+### インストール
+
+```bash
+# リポジトリをクローン
+git clone <repository-url>
+cd ai-auto-trading
+
+# 依存関係をインストール
+npm install
+```
+
+### 設定
+
+プロジェクトルートに `.env` ファイルを作成します:
+
+```env
+# サーバー設定
+PORT=3100
+
+# 取引パラメータ
+TRADING_INTERVAL_MINUTES=5      # 取引ループ間隔
+MAX_LEVERAGE=10                 # 最大レバレッジ倍率
+MAX_POSITIONS=5                 # 最大ポジション数
+MAX_HOLDING_HOURS=36            # 最大保有時間(時間)
+INITIAL_BALANCE=2000            # 初期資金(USDT)
+
+# サイエンティフィック・ストップロス・システム（推奨）
+ENABLE_SCIENTIFIC_STOP_LOSS=true      # サイエンティフィック・ストップロスを有効化
+ENABLE_TRAILING_STOP_LOSS=true        # トレーリングストップロスを有効化
+ENABLE_STOP_LOSS_FILTER=true          # エントリーフィルタリングを有効化
+
+# データベース
+DATABASE_URL=file:./.voltagent/trading.db
+
+# Gate.io API 認証情報(テストネットを先に使用することをお勧めします!)
+GATE_API_KEY=your_api_key_here
+GATE_API_SECRET=your_api_secret_here
+GATE_USE_TESTNET=true
+
+# AI モデルプロバイダー (OpenAI 互換 API)
+OPENAI_API_KEY=your_api_key_here
+OPENAI_BASE_URL=https://openrouter.ai/api/v1  # オプション、OpenRouter、OpenAI、DeepSeek などをサポート
+AI_MODEL_NAME=deepseek/deepseek-v3.2-exp      # モデル名
+
+# アカウントドローダウンリスク管理
+# 口座資産がピーク時から以下の割合で減少した際のリスク管理措置：
+ACCOUNT_DRAWDOWN_WARNING_PERCENT=20          # 警告しきい値：リスク警告を発する
+ACCOUNT_DRAWDOWN_NO_NEW_POSITION_PERCENT=30  # 新規注文停止しきい値：新規ポジションの開設を停止、決済のみ許可
+ACCOUNT_DRAWDOWN_FORCE_CLOSE_PERCENT=50      # 強制決済しきい値：すべてのポジションを自動的に決済し、残り資金を保護
+```
+
+**API キー取得**:
+
+- OpenRouter: <https://openrouter.ai/keys>
+- OpenAI: <https://platform.openai.com/api-keys>
+- DeepSeek: <https://platform.deepseek.com/api_keys>
+- Gate.io テストネット: <https://www.gate.io/testnet>
+- Gate.io 本番ネット: <https://www.gatesite.org/signup/VQBEAwgL?ref_type=103>
+
+> **ヒント**: 上記の招待リンクまたは招待コード `VQBEAwgL` を使用して Gate.io アカウントを登録すると、取引手数料のリベートを受けられます。
+
+### データベース初期化
+
+```bash
+npm run db:init
+```
+
+### 取引システムの起動
+
+```bash
+# 開発モード(ホットリロード)
+npm run dev
+
+# 本番モード
+npm run trading:start
+```
+
+### Web ダッシュボードへのアクセス
+
+ブラウザで `http://localhost:3100` にアクセスします
+
+## プロジェクト構造
+
+```bash
+ai-auto-trading/
+├── src/
+│   ├── index.ts                      # アプリケーションエントリーポイント
+│   ├── agents/
+│   │   └── tradingAgent.ts           # AI 取引 Agent 実装
+│   ├── api/
+│   │   └── routes.ts                 # 監視インターフェース HTTP API エンドポイント
+│   ├── config/
+│   │   └── riskParams.ts             # リスクパラメータ設定
+│   ├── database/
+│   │   ├── init.ts                   # データベース初期化ロジック
+│   │   ├── schema.ts                 # データベーススキーマ定義
+│   │   ├── sync-from-exchanges.ts    # 取引所データ同期
+│   │   ├── sync-positions-only.ts    # ポジションのみ同期
+│   │   └── close-and-reset.ts        # ポジション決済とデータベースリセット
+│   ├── exchanges/                    # 取引所クライアント（統一インターフェース）
+│   │   ├── IExchangeClient.ts        # 取引所インターフェース定義
+│   │   ├── GateExchangeClient.ts     # Gate.io 実装
+│   │   ├── BinanceExchangeClient.ts  # Binance 実装
+│   │   ├── ExchangeFactory.ts        # 取引所ファクトリー（自動選択）
+│   │   └── index.ts                  # 統一エクスポート
+│   ├── scheduler/
+│   │   ├── tradingLoop.ts            # 取引ループオーケストレーション
+│   │   └── accountRecorder.ts        # アカウント状態記録
+│   ├── services/
+│   │   └── multiTimeframeAnalysis.ts # マルチタイムフレームデータアグリゲーター
+│   ├── tools/
+│   │   └── trading/                  # VoltAgent ツール実装
+│   │       ├── accountManagement.ts  # アカウント照会と管理
+│   │       ├── marketData.ts         # 市場データ取得
+│   │       ├── tradeExecution.ts     # 注文出しと管理
+│   │       └── index.ts              # ツール統一エクスポート
+│   ├── types/
+│   │   └── gate.d.ts                 # TypeScript 型定義
+│   └── utils/
+│       ├── timeUtils.ts              # 時間/日付ユーティリティ関数
+│       ├── priceFormatter.ts         # 価格フォーマットユーティリティ
+│       ├── contractUtils.ts          # 契約ユーティリティ関数
+│       └── index.ts                  # ユーティリティ統一エクスポート
+├── public/                           # Web ダッシュボード静的ファイル
+│   ├── index.html                    # ダッシュボード HTML
+│   ├── app.js                        # ダッシュボード JavaScript
+│   ├── style.css                     # ダッシュボードスタイル
+│   ├── monitor-script.js             # 監視スクリプト
+│   ├── monitor-styles.css            # 監視スタイル
+│   └── price-formatter.js            # 価格フォーマット
+├── scripts/                          # 運用スクリプト
+│   ├── init-db.sh                    # データベース初期化スクリプト
+│   ├── setup.sh                      # 環境設定スクリプト
+│   ├── sync-from-exchanges.sh        # 取引所からデータ同期
+│   ├── sync-positions.sh             # ポジションデータ同期
+│   ├── close-and-reset.sh            # ポジション決済とリセット
+│   ├── db-status.sh                  # データベースステータス確認
+│   ├── kill-port.sh                  # サービス停止スクリプト
+│   ├── docker-start.sh               # Docker 起動スクリプト
+│   └── docker-stop.sh                # Docker 停止スクリプト
+├── docs/                             # プロジェクトドキュメント
+├── logs/                             # ログファイルディレクトリ
+├── .env                              # 環境設定
+├── .env.example                      # 環境設定例
+├── .voltagent/                       # データストレージディレクトリ
+│   └── trading.db                    # SQLite データベースファイル
+├── ecosystem.config.cjs              # PM2 プロセス設定
+├── docker-compose.yml                # Docker Compose 開発設定
+├── docker-compose.prod.yml           # Docker Compose 本番設定
+├── package.json                      # Node.js 依存関係
+├── tsconfig.json                     # TypeScript 設定
+├── tsdown.config.ts                  # ビルド設定
+└── Dockerfile                        # コンテナビルド定義
+```
+
+## 設定説明
+
+### 環境変数
+
+| 変数 | 説明 | デフォルト値 | 必須 |
+|------|------|-------------|------|
+| `PORT` | HTTP サーバーポート | 3100 | いいえ |
+| `TRADING_INTERVAL_MINUTES` | 取引ループ間隔(分) | 5 | いいえ |
+| `MAX_LEVERAGE` | 最大レバレッジ倍率 | 10 | いいえ |
+| `MAX_POSITIONS` | 最大ポジション数 | 5 | いいえ |
+| `MAX_HOLDING_HOURS` | 最大保有時間(時間) | 36 | いいえ |
+| `INITIAL_BALANCE` | 初期資金(USDT) | 2000 | いいえ |
+| `ENABLE_SCIENTIFIC_STOP_LOSS` | サイエンティフィック・ストップロス・システムを有効化 | false | いいえ |
+| `ENABLE_TRAILING_STOP_LOSS` | トレーリングストップロス（利益後に自動的にストップロスを引き上げ）を有効化 | false | いいえ |
+| `ENABLE_STOP_LOSS_FILTER` | エントリーフィルタリング（ストップロススペース不足の取引を拒否）を有効化 | false | いいえ |
+| `DATABASE_URL` | SQLite データベースファイルパス | file:./.voltagent/trading.db | いいえ |
+| `EXCHANGE_NAME` | 取引所選択 (gate または binance) | gate | はい |
+| `GATE_API_KEY` | Gate.io API キー | - | EXCHANGE_NAME=gate の場合 |
+| `GATE_API_SECRET` | Gate.io API シークレット | - | EXCHANGE_NAME=gate の場合 |
+| `GATE_USE_TESTNET` | Gate.io テストネット環境を使用 | true | いいえ |
+| `BINANCE_API_KEY` | Binance API キー | - | EXCHANGE_NAME=binance の場合 |
+| `BINANCE_API_SECRET` | Binance API シークレット | - | EXCHANGE_NAME=binance の場合 |
+| `BINANCE_USE_TESTNET` | Binance テストネット環境を使用 | true | いいえ |
+| `OPENAI_API_KEY` | OpenAI 互換 API キー | - | はい |
+| `OPENAI_BASE_URL` | API ベース URL | <https://openrouter.ai/api/v1> | いいえ |
+| `AI_MODEL_NAME` | モデル名 | deepseek/deepseek-v3.2-exp | いいえ |
+| `ACCOUNT_DRAWDOWN_WARNING_PERCENT` | アカウントドローダウン警告しきい値：リスク警告を発する(%) | 20 | いいえ |
+| `ACCOUNT_DRAWDOWN_NO_NEW_POSITION_PERCENT` | 新規注文停止しきい値：新規ポジションの開設を停止、決済のみ許可(%) | 30 | いいえ |
+| `ACCOUNT_DRAWDOWN_FORCE_CLOSE_PERCENT` | 強制決済しきい値：すべてのポジションを自動的に決済し、残り資金を保護(%) | 50 | いいえ |
+
+### AI モデル設定
+
+システムは OpenAI API 互換のプロバイダーをサポートします：
+
+**OpenRouter** (推奨、複数のモデルをサポート):
+
+```bash
+OPENAI_BASE_URL=https://openrouter.ai/api/v1
+AI_MODEL_NAME=deepseek/deepseek-v3.2-exp  # または x-ai/grok-4-fast, anthropic/claude-4.5-sonnet
+```
+
+**OpenAI**:
+
+```bash
+OPENAI_BASE_URL=https://api.openai.com/v1
+AI_MODEL_NAME=gpt-4o  # または gpt-4o-mini
+```
+
+**DeepSeek**:
+
+```bash
+OPENAI_BASE_URL=https://api.deepseek.com/v1
+AI_MODEL_NAME=deepseek-chat  # または deepseek-coder
+```
+
+サポートされているモデル（異なるプロバイダー経由）:
+
+- `openai/gpt-4o-mini` - コストパフォーマンスが高い
+- `openai/gpt-4o` - 高品質な推論
+- `anthropic/claude-4.5-sonnet` - 強力な分析能力
+- `google/gemini-pro-2.5` - マルチモーダルサポート
+
+モデルを変更するには、`src/agents/tradingAgent.ts` の設定を変更してください。
+
+## コマンドリファレンス
+
+### 開発
+
+```bash
+# 開発モード(ホットリロード)
+npm run dev
+
+# 型チェック
+npm run typecheck
+
+# コードチェック
+npm run lint
+
+# コードの問題を自動修正
+npm run lint:fix
+```
+
+### 取引システム操作
+
+```bash
+# 取引システムを起動
+npm run trading:start
+
+# 取引システムを停止
+npm run trading:stop
+
+# 取引システムを再起動
+npm run trading:restart
+```
+
+### データベース管理
+
+```bash
+# データベース構造を初期化
+npm run db:init
+
+# データベースをリセット(すべてのデータをクリア)
+npm run db:reset
+
+# データベースステータスを確認
+npm run db:status
+
+# Gate.io からデータを同期
+npm run db:sync
+
+# ポジションデータを同期
+npm run db:sync-positions
+```
+
+### Docker コンテナ管理
+
+```bash
+# クイックスタートスクリプトを使用（推奨）
+npm run docker:start
+
+# コンテナを停止
+npm run docker:stop
+
+# ログを表示
+npm run docker:logs
+
+# イメージをビルド
+npm run docker:build
+
+# Docker Compose を使用
+npm run docker:up          # 開発環境を起動
+npm run docker:down        # 開発環境を停止
+npm run docker:restart     # コンテナを再起動
+
+# 本番環境
+npm run docker:prod:up     # 本番環境を起動
+npm run docker:prod:down   # 本番環境を停止
+```
+
+### PM2 プロセス管理
+
+```bash
+# デーモンプロセスを起動
+npm run pm2:start
+
+# 開発モードで起動
+npm run pm2:start:dev
+
+# プロセスを停止
+npm run pm2:stop
+
+# プロセスを再起動
+npm run pm2:restart
+
+# ログを表示
+npm run pm2:logs
+
+# リアルタイム監視
+npm run pm2:monit
+
+# すべてのプロセスをリスト表示
+npm run pm2:list
+
+# プロセスを削除
+npm run pm2:delete
+```
+
+### ビルドと本番
+
+```bash
+# 本番ビルドを構築
+npm run build
+
+# 本番ビルドを実行
+npm start
+```
+
+## 本番デプロイ
+
+### PM2 デプロイ(推奨)
+
+PM2 は長時間実行される Node.js アプリケーションの強力なプロセス管理を提供します。
+
+**インストールとセットアップ**:
+
+```bash
+# 1. PM2 をグローバルにインストール
+npm install -g pm2
+
+# 2. アプリケーションを起動
+npm run pm2:start
+
+# 3. 起動時の自動起動を有効化
+pm2 startup
+pm2 save
+
+# 4. ログを監視
+npm run pm2:logs
+```
+
+**PM2 設定** (`ecosystem.config.cjs`):
+
+```javascript
+module.exports = {
+  apps: [
+    {
+      name: 'ai-auto-trading',
+      script: 'tsx',
+      args: '--env-file=.env ./src',
+      instances: 1,
+      autorestart: true,
+      watch: false,
+      max_memory_restart: '1G',
+      env: {
+        NODE_ENV: 'production',
+        TZ: 'Asia/Shanghai'
+      }
+    }
+  ]
+};
+```
+
+### Docker デプロイ
+
+**ビルドと実行**:
+
+```bash
+# Docker イメージをビルド
+docker build -t ai-auto-trading:latest .
+
+# コンテナを実行
+docker run -d \
+  --name ai-auto-trading \
+  -p 3100:3100 \
+  --env-file .env \
+  --restart unless-stopped \
+  -v ./voltagent-data:/app/.voltagent \
+  -v ./logs:/app/logs \
+  ai-auto-trading:latest
+
+# ログを表示
+docker logs -f ai-auto-trading
+
+# コンテナを停止
+docker stop ai-auto-trading
+
+# コンテナを削除
+docker rm ai-auto-trading
+```
+
+**Docker Compose**(推奨):
+
+```bash
+# クイックスタートスクリプトを使用
+./scripts/docker-start.sh
+
+# または手動で Docker Compose を使用
+docker compose up -d
+
+# ログを表示
+docker compose logs -f
+
+# サービスを停止
+docker compose down
+```
+
+## トラブルシューティング
+
+### よくある問題
+
+#### データベースがロックされている
+
+**エラー**: `database is locked`
+
+**解決策**:
+
+```bash
+# すべての実行インスタンスを停止
+npm run trading:stop
+# または強制終了
+pkill -f "tsx"
+
+# データベースロックファイルを削除
+rm -f .voltagent/trading.db-shm
+rm -f .voltagent/trading.db-wal
+
+# 再起動
+npm run trading:start
+```
+
+#### API 認証情報が設定されていない
+
+**エラー**: `GATE_API_KEY and GATE_API_SECRET must be set in environment variables`
+
+**解決策**:
+
+```bash
+# .env ファイルを確認
+cat .env | grep GATE_API
+
+# 設定を編集
+nano .env
+```
+
+#### ポートが使用中
+
+**エラー**: `EADDRINUSE: address already in use :::3100`
+
+**解決策**:
+
+```bash
+# 方法 1: 停止スクリプトを使用
+npm run trading:stop
+
+# 方法 2: プロセスを手動で終了
+lsof -ti:3100 | xargs kill -9
+
+# 方法 3: .env でポートを変更
+# PORT=3200 を設定
+```
+
+#### テクニカル指標がゼロを返す
+
+**原因**: ローソク足データフォーマットの不一致
+
+**解決策**:
+
+```bash
+# 最新の更新を取得
+git pull
+
+# 依存関係を再インストール
+npm install
+
+# システムを再起動
+npm run trading:restart
+```
+
+#### AI モデル API エラー
+
+**エラー**: `OpenAI API error` または接続失敗
+
+**解決策**:
+
+- `OPENAI_API_KEY` が正しいことを確認
+- `OPENAI_BASE_URL` が正しく設定されていることを確認
+  - OpenRouter: `https://openrouter.ai/api/v1`
+  - OpenAI: `https://api.openai.com/v1`
+  - DeepSeek: `https://api.deepseek.com/v1`
+- API キーに十分なクレジットがあることを確認
+- ネットワーク接続とファイアウォール設定を確認
+- 該当サービスプロバイダーのステータスを確認
+
+### ログ記録
+
+```bash
+# リアルタイムターミナルログを表示
+npm run trading:start
+
+# PM2 ログを表示
+npm run pm2:logs
+
+# 履歴ログファイルを表示
+tail -f logs/trading-$(date +%Y-%m-%d).log
+
+# PM2 エラーログを表示
+tail -f logs/pm2-error.log
+```
+
+### データベースチェック
+
+```bash
+# データベースステータスを確認
+npm run db:status
+
+# SQLite 対話モードに入る
+sqlite3 .voltagent/trading.db
+
+# SQLite コマンド
+.tables                      # すべてのテーブルをリスト表示
+.schema account_history      # テーブル構造を表示
+SELECT * FROM account_history ORDER BY timestamp DESC LIMIT 10;
+.exit                        # SQLite を終了
+```
+
+## API ドキュメント
+
+### REST API エンドポイント
+
+| エンドポイント | メソッド | 説明 |
+|--------------|---------|------|
+| `/api/account` | GET | 現在のアカウントステータスと残高 |
+| `/api/positions` | GET | アクティブなポジション |
+| `/api/trades` | GET | 取引履歴 |
+| `/api/decisions` | GET | AI 意思決定ログ |
+| `/api/health` | GET | システムヘルスチェック |
+
+### WebSocket サポート
+
+リアルタイムデータストリーミングサポート:
+
+- アカウント更新
+- ポジション変更
+- 新しい取引実行
+- AI 意思決定イベント
+
+## ベストプラクティス
+
+### テストネットでのテスト
+
+**重要**: 本番ネットへのデプロイ前に、必ずテストネットで十分にテストしてください。
+
+```bash
+# .env で設定
+GATE_USE_TESTNET=true
+```
+
+テストネットの利点:
+
+- 仮想資金を使用した金融リスクゼロ
+- 実際の取引環境の完全なシミュレーション
+- AI 戦略の有効性を検証
+- 様々な条件下でシステムの信頼性をテスト
+
+### 資金管理
+
+本番ネットに切り替える際:
+
+- 最小資金で開始(推奨: 100-500 USDT)
+- 数日間のパフォーマンスを監視
+- 検証結果に基づいて段階的に資金規模を拡大
+- 適切な損切りパーセンテージを設定
+
+### 定期的なバックアップ
+
+```bash
+# データベースをバックアップ
+cp .voltagent/trading.db .voltagent/trading.db.backup-$(date +%Y%m%d)
+
+# 自動バックアップスクリプト
+#!/bin/bash
+backup_dir="backups"
+mkdir -p $backup_dir
+cp .voltagent/trading.db "$backup_dir/trading-$(date +%Y%m%d-%H%M%S).db"
+```
+
+### 監視と調整
+
+- Web ダッシュボードの指標を定期的に確認
+- AI 意思決定ログのパターンを分析
+- エラーログとシステムアラートを監視
+- 市場状況に応じてパラメータを調整
+
+### リスク管理
+
+- 保守的な最大レバレッジを設定(推奨: 3-5倍)
+- 取引ごとの最大ポジションサイズを定義
+- 複数の資産に分散投資
+- 極端な市場変動時の取引を避ける
+
+### 本番ネットへの切り替え
+
+**警告**: 本番ネットへのデプロイ前に、徹底的なテストネット検証が完了していることを確認してください。
+
+```bash
+# 1. システムを停止
+# Ctrl+C を押す
+
+# 2. .env ファイルを編集
+nano .env
+
+# 3. 設定を更新
+GATE_USE_TESTNET=false
+GATE_API_KEY=your_mainnet_api_key
+GATE_API_SECRET=your_mainnet_api_secret
+
+# 4. システムを再起動
+npm run trading:start
+```
+
+## リソース
+
+### プロジェクトの継続的発展を支援
+
+Gate.io アカウントをお持ちでない場合、以下の招待方式での登録をお勧めします：
+
+- **招待リンク**: [https://www.gatesite.org/signup/VQBEAwgL?ref_type=103](https://www.gatesite.org/signup/VQBEAwgL?ref_type=103)
+- **招待コード**: `VQBEAwgL`
+
+```bash
+> 招待コードで登録すると、取引手数料のリベートを受けられ、同時にこのオープンソースプロジェクトの長期運営を支援できます。あなたとプロジェクトの両方にメリットがあり、完全無料で追加費用は一切ありません。
+
+> **ヒント**：テストネットと本番ネットは同じアカウントが使用可能です。実際の取引前にテストネットで十分にテストすることをお勧めします。
+```
+
+### 外部リンク
+
+- [VoltAgent ドキュメント](https://voltagent.dev/docs/)
+- [OpenRouter モデルカタログ](https://openrouter.ai/models)
+- [OpenAI API リファレンス](https://platform.openai.com/docs/api-reference)
+- [DeepSeek API ドキュメント](https://platform.deepseek.com/api-docs/)
+- [Gate.io API リファレンス](https://www.gate.io/docs/developers/apiv4/)
+- [Gate.io テストネット](https://www.gate.io/testnet)
+
+## リスク免責事項
+
+**本システムは教育および研究目的でのみ提供されます。暗号通貨取引には重大なリスクがあり、資金損失を引き起こす可能性があります。**
+
+- 必ず最初にテストネットで戦略をテストしてください
+- 失うことができる資金のみを投資してください
+- すべての取引リスクを理解し、受け入れてください
+- AI の意思決定は利益を保証するものではありません
+- ユーザーはすべての取引活動について完全な責任を負います
+- システムのパフォーマンスについて保証や担保はありません
+- 過去のパフォーマンスは将来の結果を示すものではありません
+
+## オープンソースライセンス
+
+本プロジェクトは **GNU Affero General Public License v3.0 (AGPL-3.0)** ライセンスの下で公開されています。
+
+### 主要な条項
+
+- **無料使用**: どのような目的でも本ソフトウェアを使用できます
+- **オープンソース要件**: 変更または派生作品は AGPL-3.0 の下で公開する必要があります
+- **ネットワーク使用**: ネットワーク上で本ソフトウェアをサービスとして提供する場合、ソースコードを公開する必要があります
+- **保証なし**: ソフトウェアは「現状のまま」提供され、いかなる形式の保証もありません
+
+完全な条項については [LICENSE](./LICENSE) ファイルを参照してください。
+
+### なぜ AGPL-3.0 を選択したのか?
+
+AGPL-3.0 を選択した理由:
+
+- 取引コミュニティがすべての改善から利益を得られるようにするため
+- 金融ソフトウェアの透明性を確保するため
+- プロプライエタリフォークを防ぐため
+- ユーザーの自由を保護するため
+
+## 貢献
+
+貢献を歓迎します！以下のガイドラインに従ってください:
+
+### 問題の報告
+
+- GitHub Issues を使用してバグと機能リクエストを報告
+- 詳細な再現手順を提供
+- システム情報とログを含める
+- 新しい問題を作成する前に、既存の同様の問題を確認
+
+### Pull Request
+
+1. リポジトリを Fork
+2. 機能ブランチを作成 (`git checkout -b feature/amazing-feature`)
+3. [Conventional Commits](https://www.conventionalcommits.org/) に従って変更をコミット
+4. ブランチにプッシュ (`git push origin feature/amazing-feature`)
+5. Pull Request を開く
+
+### コード規約
+
+- 既存の TypeScript コードスタイルに従う
+- 新機能にテストを追加
+- 必要に応じてドキュメントを更新
+- すべてのテストが通過することを確認
+- コミット前にリンターを実行
+
+### コミットメッセージ規約
+
+Conventional Commits 規約に従います:
+
+```bash
+<タイプ>[オプション スコープ]: <説明>
+
+[オプション 本文]
+
+[オプション フッター]
+```
+
+タイプ:
+
+- `feat`: 新機能
+- `fix`: バグ修正
+- `docs`: ドキュメント変更
+- `style`: コードスタイル変更(フォーマットなど)
+- `refactor`: コードリファクタリング
+- `perf`: パフォーマンス最適化
+- `test`: テストの追加または変更
+- `chore`: ビルドプロセスまたは補助ツールの変更
+- `ci`: CI/CD 設定の変更
+
+---
+<div align="center">
+
+[![Star History Chart](https://api.star-history.com/svg?repos=losesky/ai-auto-trading&type=Date)](https://star-history.com/#losesky/ai-auto-trading&Date)
+
+</div>
